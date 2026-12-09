@@ -1,0 +1,38 @@
+
+:root{--bg:#f2f5f4;--panel:#05090c;--fg:#12302a;--mut:#4d6b64;--btn:#12302a;--btnfg:#f2f5f4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1210;--panel:#05090c;--fg:#bdf5dc;--mut:#6fa391;--btn:#bdf5dc;--btnfg:#05090c}}
+:root[data-theme="dark"]{--bg:#0a1210;--panel:#05090c;--fg:#bdf5dc;--mut:#6fa391;--btn:#bdf5dc;--btnfg:#05090c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#02050a;color:#bdf5dc;font-family:"Courier New",ui-monospace,Menlo,monospace;height:100vh;display:grid;place-items:center;overflow:hidden;padding:0}
+h1{font-size:clamp(18px,4vw,26px);margin:0;font-weight:700;letter-spacing:.02em}
+p{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(92vw,560px);margin:0;color:var(--mut);font-size:12px;text-align:center;word-break:break-all}
+.stage{position:relative;z-index:2;width:min(94vw,82vh,720px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block}
+button{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:inherit;background:#bdf5dc;color:#05090c;border:0;border-radius:6px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+#info{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(92vw,420px);background:rgba(5,9,12,.94);border:1px solid #2c6b55;border-radius:10px;padding:12px 40px 12px 14px;color:#bdf5dc;font-size:13px;line-height:1.45}
+#info[hidden]{display:none}
+#info b{display:block;font-size:16px;color:#ffe9a8;margin-bottom:2px}
+#info i{display:block;font-style:normal;color:#6fa391;font-size:11px;margin-top:6px;word-break:break-all}
+#x{position:absolute;top:8px;right:12px;cursor:pointer;color:#6fa391;font-size:16px}
+#info{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(88vw,400px);background:#f6ecd2;border:1px solid #c9b27c;border-radius:4px;color:#3b2f1a;padding:26px 30px 26px 28px;box-shadow:0 12px 44px rgba(0,0,0,.65);font-family:"Segoe Script","Brush Script MT","Comic Sans MS",cursive,serif;font-size:17px;line-height:1.6;animation:abrir .35s ease}
+#info b{color:#7a2e2e;font-size:20px;margin-bottom:4px}
+#x{color:#7a6a45}
+@keyframes abrir{from{opacity:0;transform:translate(-50%,-44%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#pic{position:fixed;left:0;top:0;width:170px;height:190px;display:none;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:5;will-change:transform;border:2px solid #ffcf5a;border-radius:8px;background:rgba(5,9,12,.92) center 18%/cover no-repeat;color:#6fa391;font-size:11px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#gbtn{left:auto;right:14px;transform:none;background:linear-gradient(135deg,#ff6fb5,#ffb86f);color:#2a0a1a;font-weight:700;box-shadow:0 0 18px rgba(255,120,180,.55)}
+#gift{position:fixed;inset:0;z-index:50;background:#02030c;opacity:0;transition:opacity .35s}
+#gift[hidden]{display:none}
+#gc{width:100%;height:100%;display:block}
+#gback{background:rgba(255,255,255,.92);color:#3a1030;opacity:0;pointer-events:none;transition:opacity .6s;z-index:51}
+#info{z-index:8}
+#sol{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#hintF{position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));font:12px 'Courier New',monospace;color:#6fa391;opacity:.85;z-index:3;pointer-events:none}
+#info{max-height:72vh;overflow:auto}
+#info div{overflow-wrap:anywhere}
+#info.imgonly{background:transparent;border:0;box-shadow:none;padding:0;width:auto;max-width:86vw;line-height:0;overflow:visible;max-height:none}
+#info.imgonly img{max-width:86vw;max-height:78vh;border-radius:12px;border:4px solid #fff;box-shadow:0 12px 44px rgba(0,0,0,.65)}
+#info.imgonly #x{top:-14px;right:-10px;background:#fff;color:#333;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-size:15px}
+body{touch-action:none}
